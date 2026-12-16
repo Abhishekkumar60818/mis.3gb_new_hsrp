@@ -79,7 +79,7 @@
                                                         <asp:Repeater ID="rptrUser" runat="server" OnItemCommand="rptrUser_ItemCommand">
                                                             <ItemTemplate>
                                                                 <tr>
-                                                                    <td class="table-plus"><%# Container.ItemIndex +1 %></td>
+                                                                    <td class="table-plus"><%# GetSerialNumber(Container.ItemIndex) %></td>
                                                                     <td><%#Eval("laserno") %></td>
                                                                     <%-- <td><%# Eval("date", "{0:dd/MM/yyyy}") %></td>--%>
                                                                     <td><%#Eval("sizes") %></td>
@@ -120,6 +120,9 @@
                                                     <asp:Label ID="lblPage" Text="1" runat="server"></asp:Label>
                                                     <asp:Label ID="Label1" runat="server" Text=" from "></asp:Label>
                                                     <asp:Label ID="lblPageCount" runat="server"></asp:Label>
+                                                    <span style="margin-left:10px;">Go to</span>
+                                                    <asp:TextBox ID="txtGoToPage" runat="server" Width="60px" Style="display:inline-block; width:65px; height:30px; padding:2px 6px; margin-left:5px;" placeholder="Page"></asp:TextBox>
+                                                    <asp:Button ID="btnGoToPage" runat="server" Text="Go" CssClass="btn btn-primary btn-sm" OnClick="btnGoToPage_Click" CausesValidation="false" Style="margin-left:5px; padding:2px 10px;" />
                                                 </div>
                                                 <div style="width: 33.33%; text-align: right; float: left;">
                                                     <asp:LinkButton ID="lnkNext" runat="server" OnClick="lnkNext_Click" CssClass="fa fa-arrow-circle-right" Text=" Next"></asp:LinkButton>

@@ -49,6 +49,11 @@ public partial class view : System.Web.UI.Page
         return pageSize;
     }
 
+    protected int GetSerialNumber(int itemIndex)
+    {
+        return ((GetStockPage() - 1) * GetStockPageSize()) + itemIndex + 1;
+    }
+
     private string GetStockSearch()
     {
         string search = txtSearch != null ? txtSearch.Text.Trim() : "";
@@ -154,6 +159,41 @@ public partial class view : System.Web.UI.Page
             {
                 lblPage.Text = (page + 1).ToString();
             }
+            BindStock();
+        }
+        catch (Exception ex)
+        {
+            ShowStockError(ex.Message);
+        }
+    }
+
+    protected void btnGoToPage_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            int targetPage;
+            if (!int.TryParse(txtGoToPage.Text.Trim(), out targetPage))
+            {
+                BindStock();
+                return;
+            }
+
+            int totalPages;
+            if (!int.TryParse(lblPageCount.Text, out totalPages) || totalPages < 1)
+            {
+                totalPages = 1;
+            }
+
+            if (targetPage < 1)
+            {
+                targetPage = 1;
+            }
+            if (targetPage > totalPages)
+            {
+                targetPage = totalPages;
+            }
+
+            lblPage.Text = targetPage.ToString();
             BindStock();
         }
         catch (Exception ex)
